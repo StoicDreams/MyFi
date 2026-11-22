@@ -20,7 +20,7 @@
                 <webui-content slot="content" nodetach>
 
 | Provider | Server | Port and security | Password |
-|---|---|---|---|
+|:---|:---|:---|:---|
 | Gmail and Google Workspace | smtp.gmail.com | 587, STARTTLS | An app password, made in your Google Account after turning on 2-Step Verification |
 | Microsoft 365 and Outlook | smtp.office365.com | 587, STARTTLS | Your password, if your administrator allows SMTP sign-in. Microsoft is phasing this out, so it may be refused |
 | Zoho Mail | smtp.zoho.com | 465, TLS | Your password, or an app password with two-factor sign-in |
