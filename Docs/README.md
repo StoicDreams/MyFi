@@ -1,6 +1,6 @@
 # My Fidelity
 
-[Version: 0.1.44](https://github.com/StoicDreams/MyFi)
+[Version: 0.1.45](https://github.com/StoicDreams/MyFi)
 
 [WebUI](https://github.com/StoicDreams/WebUI)
 
@@ -32,4 +32,9 @@ To run the project locally, you can use the following command:
 
 ## License
 
-[MIT](LICENSE)
+Licensed under either of, at your option:
+
+- the MIT License ([LICENSE-MIT](LICENSE-MIT))
+- the Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE))
+
+Unless you say otherwise, any contribution you submit for inclusion in this work, as defined in the Apache-2.0 license, is dual licensed as above, without any additional terms or conditions.
