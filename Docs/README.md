@@ -1,6 +1,6 @@
 # My Fidelity
 
-[Version: 0.1.46](https://github.com/StoicDreams/MyFi)
+[Version: 0.1.47](https://github.com/StoicDreams/MyFi)
 
 [WebUI](https://github.com/StoicDreams/WebUI)
 
