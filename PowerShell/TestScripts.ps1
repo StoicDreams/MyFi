@@ -3,7 +3,7 @@
 Runs the PowerShell scripts' tests (tests/powershell/*.Tests.ps1) with Pester.
 
 .DESCRIPTION
-The same in every Stoic Dreams project, so change it in all of them at once. Publish.ps1 and the deploy workflow run it.
+The same in every Stoic Dreams project, so change it in all of them at once. Publish.ps1 runs it.
 Pester 5.5 or later is installed for your user the first time, from the PowerShell Gallery, when this computer has none.
 Each test runs a script in a temporary folder, never in this project. The tests run one at a time, and nothing is
 retried: a test that only sometimes passes is a bug to fix.
@@ -29,10 +29,16 @@ if (-not (Get-Module -ListAvailable -Name Pester | Where-Object Version -GE $min
 }
 Import-Module -Name Pester -MinimumVersion $minimum
 
-Push-Location (Split-Path $PSScriptRoot -Parent)
+# (Back with Set-Location -LiteralPath: Pop-Location reads [ ] in the folder it returns to as a wildcard, 2026-12-10)
+$startedIn = (Get-Location).ProviderPath
+$repo = Split-Path $PSScriptRoot -Parent
+# (Pester reads its paths, and the folder it goes back to with Set-Location -Path, as wildcards, 2026-12-10: from a
+# folder named with [ ] it starts in the temporary folder, given the tests' full paths escaped)
+$runFrom = if ($repo -match '[\[\]*?]') { [System.IO.Path]::GetTempPath() } else { $repo }
+Set-Location -LiteralPath $runFrom
 try {
     $config = New-PesterConfiguration
-    $config.Run.Path = if ($Path) { $Path } else { 'tests/powershell' }
+    $config.Run.Path = @(@(if ($Path) { $Path } else { 'tests/powershell' }) | ForEach-Object { [System.IO.Path]::Combine($repo, $_) -replace '([\[\]*?`])', '`$1' })
     $config.Run.PassThru = $true
     if ($Name) { $config.Filter.FullName = $Name }
     $config.Output.Verbosity = 'Detailed'
@@ -45,5 +51,5 @@ try {
     }
 }
 finally {
-    Pop-Location
+    Set-Location -LiteralPath $startedIn
 }
