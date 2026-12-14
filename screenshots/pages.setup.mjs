@@ -22,13 +22,14 @@ const apps = [
     { id: 61, name: 'Acme Desktop', key: '5e2b8d4f-7a1c-4f3e-9b6d-1c0a8e7f2d59', sessions: 4, created: when(2, '09:50 AM'), updated: when(2, '09:50 AM') },
 ];
 const feedback = [
-    ['Jordan', 'The checkout page took a long time to load on my phone this morning.', '08:12 AM'],
-    ['Guest', 'Love the new dark theme. Could the font be a little larger?', '10:47 AM'],
-    ['Priya', 'The download link in the welcome email goes to a page that is not found.', '01:30 PM'],
-].map(([user, message, time], index) => ({ id: 21 + index, user, message: message.slice(0, 10), fullmessage: message, created: when(2, time), updated: when(2, time) }));
+    ['Acme Studio', 'Jordan', 'The checkout page took a long time to load on my phone this morning.', '08:12 AM'],
+    ['Acme Desktop (app)', 'Guest', 'Love the new dark theme. Could the font be a little larger?', '10:47 AM'],
+    ['Acme Studio', 'Priya', 'The download link in the welcome email goes to a page that is not found.', '01:30 PM'],
+].map(([source, user, message, time], index) => ({ id: 21 + index, source, company: 'Acme Studio', user, message: message.slice(0, 10), fullmessage: message, created: when(2, time) })).reverse();
 const feedbackCounts = [
-    { company: 'Acme Studio', domain: 'Acme Studio', count: 3, latest: when(2, '01:30 PM') },
-    { company: 'Acme Studio', domain: 'Acme Shop', count: 1, latest: when(1, '03:05 PM') },
+    { company: 'Acme Studio', source: 'Acme Studio', count: 2, latest: when(2, '01:30 PM') },
+    { company: 'Acme Studio', source: 'Acme Desktop (app)', count: 1, latest: when(2, '10:47 AM') },
+    { company: 'Acme Studio', source: 'Acme Shop', count: 0, latest: '' },
 ];
 const newsletters = [
     { id: 31, name: 'Studio Notes', key: '3b8e4f2a-1c6d-4e9b-8a7f-5d2c1b0e9a43', status: 'Active', paused: false, credential_id: 61, sender: 'Newsletters (n***@a***.example)', subscribers: 248, pending: 6, created: when(2, '09:40 AM'), description: 'What we shipped this month.' },
@@ -48,8 +49,11 @@ const answers = {
     '/user/domains': () => report('Name|name;Domain|domain;Created:|created;Last Updated:|updated', domains),
     '/user/domains/pending': () => report('Name|name;Domain|domain;Created:|created;Last Updated:|updated', pendingDomains),
     '/user/apps': () => report('Name|name;App Key|key;Signed In|sessions;Created:|created;Last Updated:|updated', apps),
-    '/user/feedback': () => report('User|user;Message|message;Created:|created;Last Updated:|updated', feedback),
-    '/user/feedback/counts': () => report('Company|company;Domain|domain;Count:|count;Latest:|latest', feedbackCounts),
+    '/user/feedback': () => report('From|source;Company|company;User|user;Message|message;Created:|created', feedback),
+    '/user/feedback/sources': () => [{ id: 1, name: 'Acme Studio', sources: [
+        { kind: 'domain', id: 11, name: 'Acme Shop', count: 0 }, { kind: 'domain', id: 12, name: 'Acme Studio', count: 2 }, { kind: 'app', id: 61, name: 'Acme Desktop', count: 1 },
+    ] }],
+    '/user/feedback/counts': () => report('Company|company;From|source;Count:|count;Latest:|latest', feedbackCounts),
     '/user/newsletters': () => report('Name|name;Key|key;Status|status;Sends From|sender;Subscribers:|subscribers;Pending:|pending;Created:|created', newsletters),
     '/user/email/credentials': () => report('Name|label;Address|address;Mail Server|server;Status|status;Details|details;Limits|limits;Sent (24 hours):|sent;Failed (24 hours):|failed;Newsletters:|newsletters', senders),
     '/user/email/credentials/options': () => senders.map(s => ({ value: s.id, display: `${s.label} (${s.address})` })),
