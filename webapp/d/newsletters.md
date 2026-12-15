@@ -110,7 +110,7 @@ Email addresses are partly hidden, because Stoic Dreams keeps subscribers' perso
                             <webui-button theme="warning" start-icon="pause" title="Pause {TEMPLATE_NAME}" data-trigger="page-newsletter-{_ROWID}-pause" data-value="1"></webui-button>
                         </template>
                     </webui-condition>
-                    <webui-button theme="danger" start-icon="circle|ban" title="Delete {TEMPLATE_NAME}" data-trigger="page-newsletter-{_ROWID}-delete"></webui-button>
+                    <webui-button theme="danger" start-icon="trash" title="Delete {TEMPLATE_NAME}" data-trigger="page-newsletter-{_ROWID}-delete"></webui-button>
                     <webui-dialog-action title="Signup Form for {TEMPLATE_NAME}" confirm="Close" data-subscribe="page-newsletter-{_ROWID}-code">
                         <template>
                             <webui-page-segment>
@@ -207,7 +207,7 @@ Email addresses are partly hidden, because Stoic Dreams keeps subscribers' perso
                 <webui-report label="Campaigns" api="/user/newsletter/campaigns" filters="filter-newsletter-campaigns" required-filters="newsletterId" sort-column="updated" sort-order="desc" bordered theme="info" data-subscribe="filter-newsletter-campaigns:loadData|refresh-news-campaigns:loadData" append-columns=":Actions:" sortable="name;subject;type;queued;sent;updated">
                 <template slot="column" name="actions">
                     <webui-button theme="info" start-icon="pencil|shade:tri" title="Edit {TEMPLATE_NAME}" data-trigger="page-news-campaign-{_ROWID}-update|page-news-draft-{_ROWID}" data-value="1"></webui-button>
-                    <webui-button theme="danger" start-icon="circle|ban" title="Delete {TEMPLATE_NAME}" data-trigger="page-news-campaign-{_ROWID}-delete"></webui-button>
+                    <webui-button theme="danger" start-icon="trash" title="Delete {TEMPLATE_NAME}" data-trigger="page-news-campaign-{_ROWID}-delete"></webui-button>
                     <webui-dialog-action title="Edit {TEMPLATE_NAME}" confirm="Save Campaign" api="patch|/user/newsletter/campaign" data-subscribe="page-news-campaign-{_ROWID}-update" data-success="refresh-news-campaigns">
                         <template>
                             <input type="hidden" name="campaignId" value="{TEMPLATE_ID}" />

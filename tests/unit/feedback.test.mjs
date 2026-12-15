@@ -4,7 +4,7 @@ import { test, expect, openPage } from './support/site.mjs';
 const report = (columns, items) => ({ page: 1, pageCount: 1, perPage: 10, total: items.length, columns, items });
 const FEEDBACK = [
     { id: 25, source: 'Task Proxy (app)', company: 'Stoic Dreams', user: 'Erik', message: 'Does this ', fullmessage: 'Does this work?', created: 'December 14, 2026 05:00 PM CST', from: 'app:3' },
-    { id: 17, source: 'My Fidelity CDN', company: 'Stoic Dreams', user: 'Guest', message: 'Test', fullmessage: 'Test', created: 'August 18, 2025 07:11 PM CDT', from: 'domain:3' },
+    { id: 17, source: 'My Fidelity CDN', company: 'Stoic Dreams', user: 'Guest', message: '<b>Bold</b>', fullmessage: '<b>Bold</b> idea', created: 'August 18, 2025 07:11 PM CDT', from: 'domain:3' },
 ];
 const COMPANIES = [
     { id: 1, name: 'Stoic Dreams', sources: [{ kind: 'domain', id: 3, name: 'My Fidelity CDN', count: 1 }, { kind: 'app', id: 3, name: 'Task Proxy', count: 1 }] },
@@ -52,6 +52,16 @@ test('all feedback shows without picking anything, newest first, with where it c
     await expect(table).toContainText('Stoic Dreams');
     await expect(filter.getByRole('status')).toHaveText('Showing all feedback');
     await expect(filter.locator('#panel')).toBeHidden();
+});
+
+test('clicking a message opens it in full, with any markup in it shown as text', async ({ page }) => {
+    const { table } = await openFeedback(page);
+    const dialog = page.locator('webui-dialogs');
+    await table.getByRole('button', { name: 'Does this' }).click();
+    await expect(dialog).toContainText('Does this work?');
+    await dialog.locator('#dlg-confirm').click();
+    await table.getByRole('button', { name: '<b>Bold</b>' }).click();
+    await expect(dialog).toContainText('<b>Bold</b> idea');
 });
 
 test('the filter shows feedback from the domains and apps picked', async ({ page }) => {

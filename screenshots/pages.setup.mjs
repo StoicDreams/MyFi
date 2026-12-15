@@ -25,7 +25,7 @@ const feedback = [
     ['Acme Studio', 'Jordan', 'The checkout page took a long time to load on my phone this morning.', '08:12 AM'],
     ['Acme Desktop (app)', 'Guest', 'Love the new dark theme. Could the font be a little larger?', '10:47 AM'],
     ['Acme Studio', 'Priya', 'The download link in the welcome email goes to a page that is not found.', '01:30 PM'],
-].map(([source, user, message, time], index) => ({ id: 21 + index, source, company: 'Acme Studio', user, message: message.slice(0, 10), fullmessage: message, created: when(2, time) })).reverse();
+].map(([source, user, message, time], index) => ({ id: 21 + index, source, company: 'Acme Studio', user, message: message.length > 100 ? `${message.slice(0, 99).trimEnd()}…` : message, fullmessage: message, created: when(2, time) })).reverse();
 const feedbackCounts = [
     { company: 'Acme Studio', source: 'Acme Studio', count: 2, latest: when(2, '01:30 PM') },
     { company: 'Acme Studio', source: 'Acme Desktop (app)', count: 1, latest: when(2, '10:47 AM') },

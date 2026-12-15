@@ -57,7 +57,7 @@ Deleting a company deletes everything in it: its domains, apps, newsletters, sub
         <template slot="column" name="action">
             <webui-button theme="info" start-icon="pencil|shade:tri" title="Update Name" data-value="{TEMPLATE_ROWDATA}" data-trigger="page-company-{_ROWID}-update"></webui-button>
             <webui-button theme="info" start-icon="map" title="Postal Address for {TEMPLATE_NAME}" data-value="{TEMPLATE_ROWDATA}" data-trigger="page-company-{_ROWID}-address"></webui-button>
-            <webui-button theme="danger" start-icon="circle|ban" title="Delete {TEMPLATE_NAME}" data-value="{TEMPLATE_ROWDATA}" data-trigger="page-company-{_ROWID}-delete"></webui-button>
+            <webui-button theme="danger" start-icon="trash" title="Delete {TEMPLATE_NAME}" data-value="{TEMPLATE_ROWDATA}" data-trigger="page-company-{_ROWID}-delete"></webui-button>
             <webui-dialog-action title="Postal Address for {TEMPLATE_NAME}" confirm="Save Address" api="patch|/user/company/address" data-subscribe="page-company-{_ROWID}-address" data-success="refresh-companies">
                 <template>
                     <webui-page-segment>

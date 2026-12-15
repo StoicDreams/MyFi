@@ -88,7 +88,7 @@ When a mail server asks to try later, the email is sent again after 5 minutes, 1
         <template slot="column" name="actions">
             <webui-button theme="info" start-icon="pencil|shade:tri" title="Edit {TEMPLATE_LABEL}" data-trigger="page-sender-{_ROWID}-update" data-value="1"></webui-button>
             <webui-button theme="tertiary" start-icon="refresh" title="Check {TEMPLATE_LABEL} Again" data-trigger="page-sender-{_ROWID}-check" data-value="1"></webui-button>
-            <webui-button theme="danger" start-icon="circle|ban" title="Delete {TEMPLATE_LABEL}" data-trigger="page-sender-{_ROWID}-delete" data-value="1"></webui-button>
+            <webui-button theme="danger" start-icon="trash" title="Delete {TEMPLATE_LABEL}" data-trigger="page-sender-{_ROWID}-delete" data-value="1"></webui-button>
             <webui-dialog-action title="Edit {TEMPLATE_LABEL}" confirm="Save Address" api="patch|/user/email/credential" data-subscribe="page-sender-{_ROWID}-update" data-success="refresh-senders">
                 <template>
                     <webui-page-segment>

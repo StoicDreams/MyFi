@@ -58,7 +58,7 @@ Deleting an app signs out everyone signed in to it, and its key stops working. I
         <webui-report label="My Apps" api="/user/apps" filters="filter-apps" required-filters="companyId" sort-column="name" bordered theme="info" data-subscribe="session-company-id:loadData|refresh-apps:loadData" append-columns=":Actions:" sortable="name;sessions;created;updated">
         <template slot="column" name="actions">
             <webui-button theme="info" start-icon="pencil|shade:tri" title="Update Name" data-value="{TEMPLATE_ROWDATA}" data-trigger="page-app-{_ROWID}-update"></webui-button>
-            <webui-button theme="danger" start-icon="circle|ban" title="Delete {TEMPLATE_NAME}" data-value="{TEMPLATE_ROWDATA}" data-trigger="page-app-{_ROWID}-delete"></webui-button>
+            <webui-button theme="danger" start-icon="trash" title="Delete {TEMPLATE_NAME}" data-value="{TEMPLATE_ROWDATA}" data-trigger="page-app-{_ROWID}-delete"></webui-button>
             <webui-dialog-action title="Update Name of {TEMPLATE_NAME}" confirm="Update Name" api="patch|/user/app" data-subscribe="page-app-{_ROWID}-update" data-success="refresh-apps">
                 <template>
                     <webui-page-segment>
