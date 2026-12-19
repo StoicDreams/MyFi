@@ -59,6 +59,12 @@
         "role": 1
     },
     {
+        "name": "Feature Requests",
+        "icon": "lightbulb",
+        "url": "/feature-requests",
+        "role": 1
+    },
+    {
         "name": "Users",
         "icon": "users",
         "url": "/users",

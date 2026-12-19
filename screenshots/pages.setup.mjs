@@ -41,9 +41,20 @@ const senders = [
     { id: 62, label: 'Support', address: 's***@a***.example', server: 'smtp.acmestudio.example:465 (TLS)', status: 'Checking', ready: false, details: '', limits: '50 an hour, 300 a day', smtp_host: 'smtp.acmestudio.example', smtp_port: 465, smtp_security: 'tls', hourly_limit: 50, daily_limit: 300, sent: 0, failed: 0, newsletters: 0 },
 ];
 
+const boards = [
+    { id: 81, name: 'Acme Ideas', description: 'Tell us what to build next.', key: '3d9e1f6a-2b7c-4e5d-8a0f-6c4b2e9d1a73', paused: false, status: 'Active', requests: 3, review: 1, created: when(2, '02:15 PM') },
+];
+const requests = [
+    { id: 91, number: 1, title: 'Dark theme for the shop', status_key: 'planned', status: 'Planned', votes: 42, comments: 5, review: '', member: 3, banned: false, created: when(1, '09:00 AM'), updated: when(2, '11:20 AM') },
+    { id: 92, number: 2, title: 'Export orders to CSV', status_key: 'open', status: 'Open', votes: 17, comments: 2, review: 'Links waiting', member: 7, banned: false, created: when(2, '08:40 AM'), updated: when(2, '08:40 AM') },
+    { id: 93, number: 3, title: 'Gift cards', status_key: 'in_progress', status: 'In Progress', votes: 9, comments: 0, review: '', member: 12, banned: false, created: when(2, '01:05 PM'), updated: when(2, '01:05 PM') },
+];
 const answers = {
     '/user/companies/options': () => companies.map(c => ({ value: c.id, display: c.name })),
     '/user/domains/options': () => domains.map(d => ({ value: d.id, display: d.name })),
+    '/user/featurerequests/boards/options': () => boards.map(b => ({ value: b.id, display: b.name })),
+    '/user/featurerequests/boards': () => report('Name|name;Key|key;Status|status;Requests:|requests;Needs Review:|review;Created:|created', boards),
+    '/user/featurerequests': () => report('Number:|number;Title|title;Status|status;Votes:|votes;Comments:|comments;Review|review;Member:|member;Created:|created', requests),
     '/user/newsletters/options': () => newsletters.map(n => ({ value: n.id, display: n.name })),
     '/user/companies': () => report('Name|name;Postal Address|address;Created:|created;Last Updated:|updated', companies),
     '/user/domains': () => report('Name|name;Domain|domain;Created:|created;Last Updated:|updated', domains),
@@ -80,6 +91,7 @@ const loaded = {
     '/apps': 'Acme Desktop',
     '/feedback': 'Jordan',
     '/newsletters': 'Studio Notes',
+    '/feature-requests': 'Acme Ideas',
 };
 
 export async function setup(page, route) {
