@@ -11,6 +11,11 @@
         "role": 0
     },
     {
+        "name": "Ideas",
+        "icon": "comment-dots",
+        "url": "/ideas"
+    },
+    {
         "name": "Companies",
         "icon": "building",
         "url": "/companies",

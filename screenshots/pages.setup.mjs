@@ -49,7 +49,16 @@ const requests = [
     { id: 92, number: 2, title: 'Export orders to CSV', status_key: 'open', status: 'Open', votes: 17, comments: 2, review: 'Links waiting', member: 7, banned: false, created: when(2, '08:40 AM'), updated: when(2, '08:40 AM') },
     { id: 93, number: 3, title: 'Gift cards', status_key: 'in_progress', status: 'In Progress', votes: 9, comments: 0, review: '', member: 12, banned: false, created: when(2, '01:05 PM'), updated: when(2, '01:05 PM') },
 ];
+// My Fidelity's own public board on /ideas, as a visitor who isn't signed in sees it.
+const ideas = [
+    ['Webhooks when a newsletter subscriber confirms', 'planned', 31, 4, 'Send a request to my server when someone confirms, so I can add them to my own list.'],
+    ['Import subscribers from a CSV file', 'in_progress', 24, 2, 'I am moving from another service and have a few hundred subscribers to bring over.'],
+    ['Weekly email summary of new feedback', 'open', 12, 1, 'A short email each Monday listing the feedback my sites received that week.'],
+    ['Short links with my own domain', 'open', 8, 0, 'Use go.acmestudio.example for short links instead of the shared domain.'],
+].map(([title, status, votes, comments, body], index) => ({ number: index + 1, title, status, votes, comments, mine: false, voted: false, linksApproved: true, hidden: false, edited: false, created: `2026-10-${String(20 + index).padStart(2, '0')}T15:00:00Z`, body, excerpt: body }));
 const answers = {
+    '/featurerequests/board': () => ({ name: 'My Fidelity Ideas', description: 'Suggest what My Fidelity should do next.', open: true, signedIn: false, banned: false }),
+    '/featurerequests/list': () => ({ page: 1, pageCount: 1, perPage: 20, total: ideas.length, items: ideas }),
     '/user/companies/options': () => companies.map(c => ({ value: c.id, display: c.name })),
     '/user/domains/options': () => domains.map(d => ({ value: d.id, display: d.name })),
     '/user/featurerequests/boards/options': () => boards.map(b => ({ value: b.id, display: b.name })),
@@ -92,6 +101,7 @@ const loaded = {
     '/feedback': 'Jordan',
     '/newsletters': 'Studio Notes',
     '/feature-requests': 'Acme Ideas',
+    '/ideas': 'Import subscribers from a CSV file',
 };
 
 export async function setup(page, route) {
